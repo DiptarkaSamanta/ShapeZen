@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Logic: Prism & Shape Deduction",
+  "description": "A tactile, glossy logic puzzle game with 3x3, 4x4, and 5x5 grids. Deduce where every colored shape piece belongs using positive, relative, and forbidden clues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
