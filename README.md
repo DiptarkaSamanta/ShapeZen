@@ -1,5 +1,8 @@
 # ShapeZen — Prism & Shape Logic Deduction Game
 
+👉 **Play the Live Game Here:** **[https://diptarkasamanta.github.io/ShapeZen/](https://diptarkasamanta.github.io/ShapeZen/)**
+
+
 ![ShapeZen Gameplay Screenshot](public/assets/aistudio/image_d35bdf48.png)
 
 **ShapeZen** is a tactile logic deduction puzzle game where players place unique combinations of colorful geometric shapes onto $3\times 3$, $4\times 4$, and $5\times 5$ grids to satisfy every spatial clue simultaneously.
