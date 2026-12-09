@@ -1,7 +1,7 @@
 // Synthesized Web Audio API Sound Engine + Background Music Controller for ShapeZen
 // Includes crystal clear tactile pops, snaps, chimes, victory fanfare, and looped theme music (/assets/aistudio/ShapeSweep_Theme_42d2d210.mp3).
 
-export const THEME_SONG_PATH = '/assets/aistudio/ShapeSweep_Theme_42d2d210.mp3';
+export const THEME_SONG_PATH = `${import.meta.env.BASE_URL || './'}assets/aistudio/ShapeSweep_Theme_42d2d210.mp3`;
 
 class SoundManager {
   private ctx: AudioContext | null = null;
@@ -11,13 +11,17 @@ class SoundManager {
   private interactionUnlockAttached: boolean = false;
 
   constructor() {
-    const savedSfx = localStorage.getItem('dr_logic_sound');
-    if (savedSfx !== null) {
-      this.enabled = savedSfx === 'true';
-    }
-    const savedMusic = localStorage.getItem('shapesweep_music_enabled');
-    if (savedMusic !== null) {
-      this.musicEnabled = savedMusic === 'true';
+    try {
+      const savedSfx = localStorage.getItem('dr_logic_sound');
+      if (savedSfx !== null) {
+        this.enabled = savedSfx === 'true';
+      }
+      const savedMusic = localStorage.getItem('shapesweep_music_enabled');
+      if (savedMusic !== null) {
+        this.musicEnabled = savedMusic === 'true';
+      }
+    } catch {
+      // ignore storage access issues
     }
 
     if (typeof window !== 'undefined') {
@@ -27,19 +31,25 @@ class SoundManager {
 
   private initBackgroundMusic() {
     if (this.bgmAudio || typeof window === 'undefined') return;
-    const audio = new Audio(THEME_SONG_PATH);
-    audio.loop = true;
-    audio.preload = 'auto';
-    audio.volume = 0.38;
-    this.bgmAudio = audio;
+    try {
+      const audio = new Audio(THEME_SONG_PATH);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0.38;
+      this.bgmAudio = audio;
 
-    if (this.musicEnabled) {
-      audio.play().catch(() => {
-        // Browser blocked unmuted autoplay before first interaction; attach unlock listeners
+      if (this.musicEnabled) {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            this.attachAutoplayUnlock();
+          });
+        }
+      } else {
         this.attachAutoplayUnlock();
-      });
-    } else {
-      this.attachAutoplayUnlock();
+      }
+    } catch {
+      // ignore audio init errors
     }
   }
 
