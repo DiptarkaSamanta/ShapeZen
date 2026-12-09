@@ -36,6 +36,18 @@ class SoundManager {
       audio.loop = true;
       audio.preload = 'auto';
       audio.volume = 0.38;
+      audio.addEventListener(
+        'error',
+        () => {
+          if (!audio.src.includes('/public/assets/')) {
+            audio.src = './public/assets/aistudio/ShapeSweep_Theme_42d2d210.mp3';
+            if (this.musicEnabled) {
+              audio.play().catch(() => {});
+            }
+          }
+        },
+        { once: true }
+      );
       this.bgmAudio = audio;
 
       if (this.musicEnabled) {

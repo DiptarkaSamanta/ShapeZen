@@ -13,8 +13,28 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#0b2926] text-white antialiased selection:bg-teal-400 selection:text-slate-950 h-[100dvh] w-screen overflow-hidden">
+  <body style="background-color: #0b2926; color: #ffffff;" class="bg-[#0b2926] text-white antialiased selection:bg-teal-400 selection:text-slate-950 h-[100dvh] w-screen overflow-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        // When served directly as raw files from a GitHub Pages branch (/(root)) without Vite running,
+        // /@vite/client is absent and the untransformed /src/main.tsx script tag is present.
+        // Automatically load the precompiled production bundle from ./gh-build/.
+        var isViteDev = !!document.querySelector('script[src*="@vite/client"]');
+        var hasRawTsxEntry = !!document.querySelector('script[src="/src/main.tsx"]');
+        if (!isViteDev && hasRawTsxEntry) {
+          var css = document.createElement('link');
+          css.rel = 'stylesheet';
+          css.href = './gh-build/app.css';
+          document.head.appendChild(css);
+
+          var js = document.createElement('script');
+          js.type = 'module';
+          js.src = './gh-build/app.js';
+          document.body.appendChild(js);
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -26,6 +26,28 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          // Also sync compiled bundle to /gh-build/app.js and /gh-build/app.css
+          // so GitHub Pages "Deploy from a branch -> main -> /(root)" works out of the box.
+          const builtAssetsDir = path.resolve(distDir, 'assets');
+          const ghBuildDir = path.resolve(__dirname, 'gh-build');
+          if (fs.existsSync(builtAssetsDir)) {
+            fs.mkdirSync(ghBuildDir, {recursive: true});
+            const files = fs.readdirSync(builtAssetsDir);
+            for (const file of files) {
+              if (file.endsWith('.js')) {
+                fs.copyFileSync(
+                  path.resolve(builtAssetsDir, file),
+                  path.resolve(ghBuildDir, 'app.js')
+                );
+              } else if (file.endsWith('.css')) {
+                fs.copyFileSync(
+                  path.resolve(builtAssetsDir, file),
+                  path.resolve(ghBuildDir, 'app.css')
+                );
+              }
+            }
+          }
         },
       },
     ],
